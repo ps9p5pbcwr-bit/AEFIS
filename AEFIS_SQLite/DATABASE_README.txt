@@ -1,4 +1,0 @@
-AEFIS SQLite local demonstration
-Install Python 3, extract the ZIP, double-click START_AEFIS.bat, then open http://localhost:8000. Keep the command window open. Stop with Ctrl+C.
-Database is created automatically at data/aefis.sqlite3. Existing browser records are not imported automatically. Use one browser tab at a time to avoid stale overwrites.
-This is a compatibility migration: a single SQLite key/value table stores the existing application JSON, including records, accounts, family links, logs and notifications. It is not a normalized relational schema. Existing client-side authentication and permissions are unchanged; passwords and private data are accessible to the local browser and stored without encryption. Use fictional data only. Do not expose this server to a network. No production security or multi-user support is provided.
