@@ -190,11 +190,14 @@ let currentAdmin=null;
 const accessKey='hubAccessSession';
 function rememberAccess(){sessionStorage.setItem(accessKey,JSON.stringify(admin&&currentAdmin?{role:'admin',name:currentAdmin.name}:{role:'guest'}));}
 function restoreAccess(){
- // Always begin each fresh page opening at the login screen.
- sessionStorage.removeItem(accessKey);
- admin=false;currentAdmin=null;
+ let saved=null;
+ try { saved=JSON.parse(sessionStorage.getItem(accessKey)||'null'); } catch(e) { sessionStorage.removeItem(accessKey); }
+ currentAdmin=saved?.role==='admin'?accounts.find(a=>a.name===saved.name)||null:null;
+ admin=!!currentAdmin;
+ if(admin) document.getElementById('accountName').textContent=currentAdmin.name;
  syncAccess();
- showPage('login');
+ if(admin || saved?.role==='guest') showPage('home');
+ else { sessionStorage.removeItem(accessKey); showPage('login'); }
 }
 function isMainAdmin(){return admin && currentAdmin && currentAdmin.name==='admin';}
 function publicName(h){return h.details?.publishName === 'yes' ? (h.head || h.details?.headName || 'Household') : ('Household '+h.details.householdNo);}
